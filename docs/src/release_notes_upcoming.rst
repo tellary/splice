@@ -39,3 +39,11 @@
         wallet             0.1.23
         walletPayments     0.1.22
         ================== =======
+
+  - SV app
+
+    - ``AmuletAllocation`` ingestion by ``SvDsoStore`` now honour the earlier
+      ``expiresAt`` deadline instead of the coarser settlement deadline, so
+      locked amulet is released sooner. This only affects newly ingested
+      contracts; contracts already in the SV store keep their previous expiry
+      unless reingestion is forced via a store version bump.
